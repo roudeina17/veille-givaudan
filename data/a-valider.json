@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "date_collecte": "2026-12-20",
+    "statut": "À valider par l'analyste",
+    "id": "T9",
+    "nom": "Fermentation de précision (Test n8n)",
+    "quadrant": "Biotechnologies",
+    "anneau_suggere": "Expérimenter",
+    "source": "Givaudan Active Beauty / Pomacle",
+    "synthese": "Production biosourcée d'actifs cosmétiques via fermentation industrielle."
+  }
+]
