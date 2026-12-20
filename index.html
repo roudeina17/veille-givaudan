@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Givaudan sous veille : radar et bulletin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F4F3EF;--bg2:#E6E4DC;--card:#FBFAF7;--line:#D6D3C9;--ink:#1B1A27;--muted:#5A586B;--accent:#0F766E;--c0:#0F766E;--c1:#B7650B;--c2:#2F4B7C;--c3:#6C6A80;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17162A;--bg2:#221F44;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.18);--ink:#F4F3EF;--muted:#B3B1C6;--accent:#5CE0C8;--c0:#5CE0C8;--c1:#F0B35A;--c2:#8FB1E8;--c3:#B7B5C9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17162A;--bg2:#221F44;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.18);--ink:#F4F3EF;--muted:#B3B1C6;--accent:#5CE0C8;--c0:#5CE0C8;--c1:#F0B35A;--c2:#8FB1E8;--c3:#B7B5C9;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(900px 520px at 78% -8%,var(--bg2),transparent 70%),var(--bg);min-height:100%}
+main{max-width:1040px;margin:0 auto;padding:30px 18px 60px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6.5vw,3.4rem);font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:58ch;margin:12px 0 22px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:22px;backdrop-filter:blur(8px)}
+.seg button{font:600 .95rem Inter,sans-serif;background:none;border:0;color:var(--muted);padding:8px 18px;border-radius:99px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--accent);color:var(--bg)}
+button:focus-visible,.pt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{font:600 .88rem Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chips button[aria-pressed="false"]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.radar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:780px){.radar{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+.rg{stroke:var(--line);stroke-width:1}
+.g0{fill:var(--c0);fill-opacity:.13}.g1{fill:var(--c1);fill-opacity:.08}.g2{fill:var(--c2);fill-opacity:.07}.g3{fill:var(--c3);fill-opacity:.06}
+.ax{stroke:var(--line)}
+.sweep{transform-origin:220px 220px;animation:sp 10s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ql{fill:var(--muted);font:600 11px Inter,sans-serif}
+.rl{font:700 9px Inter,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.pt{cursor:pointer;transition:opacity .25s}
+.pt circle{stroke:var(--bg);stroke-width:2;filter:drop-shadow(0 0 5px var(--k))}
+.pt text{fill:var(--bg);font:700 9px Inter,sans-serif;text-anchor:middle;pointer-events:none}
+.pt.hyp circle{fill:var(--bg)!important;stroke:var(--k);stroke-dasharray:3 2}
+.pt.hyp text{fill:var(--ink)}
+.pt.off{opacity:.12;pointer-events:none}
+#pul{fill:none;stroke:var(--k);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+@keyframes pl{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+#flab rect{fill:var(--ink)}
+#flab text{fill:var(--bg);font:700 11px Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){.sweep,#pul{animation:none}}
+.panel{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(10px)}
+.idbig{position:absolute;right:14px;top:-6px;font:700 5.5rem "Space Grotesk",sans-serif;color:var(--k);opacity:.14}
+.chip{display:inline-block;font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:99px;background:var(--k);color:var(--bg);margin-bottom:10px}
+.panel h2{font-size:1.4rem;margin-bottom:12px;max-width:85%}
+.steps{display:flex;gap:4px;margin:0 0 6px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.f{background:var(--k)}
+.meta{color:var(--muted);font-size:.9rem;margin:6px 0}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid var(--k);color:var(--k);border-radius:8px;padding:1px 8px}
+.badge.h{border-style:dashed}
+.panel p{margin:10px 0 0;max-width:60ch}
+.list{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.list button{font:500 .85rem Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+.list button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.legend{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.hidden{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:700 1.5rem "Space Grotesk",sans-serif}
+.kpi span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card ul,.card ol{padding-left:1.15em;margin:6px 0}
+.card li{margin:6px 0}
+.src{color:var(--muted);font-size:.86rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Givaudan sous veille</h1>
+<p class="sub">Radar technologique et bulletin de veille, décembre 2026. Cas de simulation pour le cours Veille et intelligence économique (MP2/MTIPI).</p>
+<div class="seg" role="tablist">
+<button role="tab" id="t-radar" aria-selected="true" aria-controls="p-radar">Radar</button>
+<button role="tab" id="t-bul" aria-selected="false" aria-controls="p-bul">Bulletin</button>
+</div>
+
+<section id="p-radar" role="tabpanel" aria-labelledby="t-radar">
+<div class="chips" id="chips"></div>
+<div class="radar">
+<div>
+<svg id="svg" viewBox="0 0 440 440" role="img" aria-label="Radar à quatre anneaux de maturité et quatre quadrants thématiques"></svg>
+<p class="legend">Point en pointillés : hypothèse, sans source trouvée.</p>
+</div>
+<div>
+<div class="panel" aria-live="polite" id="panel"></div>
+<ul class="list" id="list"></ul>
+</div>
+</div>
+</section>
+
+<section id="p-bul" role="tabpanel" aria-labelledby="t-bul" class="hidden">
+<div class="kpis">
+<div class="kpi"><b>5 891 M CHF</b><span>ventes à 9 mois, +5,2 % en comparable</span></div>
+<div class="kpi"><b>+15,3 %</b><span>parfumerie fine</span></div>
+<div class="kpi"><b>252,36 M€</b><span>amende de la Commission européenne</span></div>
+<div class="kpi"><b>2027 / 2029</b><span>échéances microplastiques</span></div>
+</div>
+<div class="grid">
+<div class="card"><h3>L’essentiel en 30 secondes</h3><ul>
+<li><b>Performance.</b> Portée par la parfumerie fine. Taste &amp; Wellbeing recule de 3,3 % en Amérique du Nord.</li>
+<li><b>Choc réglementaire.</b> Entente de 2019 à 2023, décisions du 25/11/2026 : Givaudan 252,36 M€ et 39,96 M£, Firmenich 137,69 M€ et 20,64 M£, IFF 81,92 M€ et 24,57 M£. Symrise n’a pas été tenue responsable.</li>
+<li><b>Échéance.</b> Cosmétiques rincés dès le 17/10/2027, capsules de parfum jusqu’au 17/10/2029.</li></ul></div>
+<div class="card"><h3>Radar concurrentiel</h3><ul>
+<li><b>dsm-firmenich, menace élevée.</b> Cession d’Animal Nutrition &amp; Health, environ 2,2 Md€, finalisation attendue au T1 2027. +5 % en comparable au T3.</li>
+<li><b>Symrise, menace élevée.</b> Floral Concept finalisée le 16/09/2026, naturels premium à Grasse.</li>
+<li><b>IFF, menace modérée.</b> Food Ingredients cédée, environ 4,3 Md$ (produit net environ 3,8 Md$), clôture fin T2 2027. Scent +6 % au T3.</li></ul>
+<p class="meta">Niveau de menace : évaluation de l’équipe.</p></div>
+<div class="card"><h3>Technologie et propriété intellectuelle</h3><ul>
+<li><b>PlanetCaps™.</b> Capsules biodégradables (plus de 60 % en 60 jours) et biosourcées (plus de 50 % de carbone renouvelable). Brevet associé : EP 4 557 951 A1.</li>
+<li><b>Biotechnologie blanche.</b> Site de Pomacle (fermentation) et biocatalyse industrielle.</li>
+<li><b>Croissance externe.</b> Accord pour Eurofragance ; clôture soumise aux procédures réglementaires.</li></ul></div>
+<div class="card"><h3>Plan d’action recommandé</h3><ol>
+<li><b>Commercial.</b> Valoriser PlanetCaps™ auprès des grands comptes avant octobre 2027 et octobre 2029.</li>
+<li><b>Achats.</b> Sécuriser les filières naturelles et suivre le pôle Naturals de Symrise à Grasse.</li>
+<li><b>Juridique.</b> Renforcer la conformité anticartel : des demandes de dommages-intérêts sont déjà déposées.</li></ol>
+<p class="meta">Propositions de l’équipe.</p></div>
+</div>
+<p class="src">Sources : communiqués Givaudan, dsm-firmenich, IFF et Symrise (2026) ; décisions de la CMA et de la Commission européenne (25/11/2026) ; ECHA, règlement (UE) 2023/2055 ; Office européen des brevets.</p>
+</section>
+</main>
+
+<script>
+var Q=["Chimie verte et formulation","Biotechnologies","Digital et data","Supply chain et réglementaire"];
+var QA=[180,270,0,90],RN=["Adopter","Expérimenter","Évaluer","Surveiller"],R=[70,125,175,212],MID=[35,97.5,150,193.5];
+var CV=["var(--c0)","var(--c1)","var(--c2)","var(--c3)"];
+var D0=[
+{id:"T1",n:"Microcapsules biodégradables (PlanetCaps™)",l:"PlanetCaps™",q:0,r:0,s:"Vérifié",t:"Lancée en 2021, étendue aux soins personnels en 2025. Brevet associé : EP 4 557 951 A1."},
+{id:"T2",n:"Carbone upcyclé (ex. Ambrofix)",l:"Carbone upcyclé",q:0,r:0,s:"Vérifié",t:"Principe de la FiveCarbon Path™ de Givaudan : réutiliser des flux secondaires."},
+{id:"T3",n:"Fermentation et bioconversion",l:"Fermentation",q:1,r:0,s:"Vérifié",t:"Le site de Pomacle produit déjà des ingrédients cosmétiques par fermentation."},
+{id:"T4",n:"Biocatalyse enzymatique",l:"Biocatalyse",q:1,r:0,s:"Vérifié",t:"Appliquée aux échelles du laboratoire et de l’industrie (revue CHIMIA, 2023)."},
+{id:"T5",n:"IA et données pour la création",l:"IA créative",q:2,r:1,s:"Vérifié (partiel)",t:"Givaudan explore l’IA et les données massives ; présentation avec Haut.AI en avril 2026."},
+{id:"T6",n:"Ingénierie de levures (ex-Alderys)",l:"Levures sur mesure",q:1,r:2,s:"À préciser",t:"Capacité acquise en 2020 ; niveau d’industrialisation non documenté."},
+{id:"T7",n:"Nez électronique et prédiction olfactive",l:"Nez électronique",q:2,r:3,s:"Hypothèse",t:"Signal faible : aucune source trouvée. À confirmer avant de l’utiliser en soutenance."},
+{id:"T8",n:"Approvisionnement responsable des ingrédients naturels",l:"Sourcing responsable",q:3,r:0,s:"Vérifié",t:"Givaudan indique que 87 % de son portefeuille d’ingrédients naturels était approvisionné de façon responsable en 2025.",u:"https://www.personalcareinsights.com/news/givaudan-2025-financial-results-growth.html"}
+];
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function start(D){D=D.filter(function(d){return d&&d.id&&d.q>=0&&d.q<4&&d.r>=0&&d.r<4});if(!D.length)D=D0;var cnt={},tot={};D.forEach(function(d){var k=d.q+"-"+d.r;tot[k]=(tot[k]||0)+1;cnt[k]=(cnt[k]||0)+1;d.i=cnt[k];});
+D.forEach(function(d){var k=d.q+"-"+d.r,a=(QA[d.q]+d.i/(tot[k]+1)*90)*Math.PI/180,rad=MID[d.r]+(d.i%2?-12:12)*(d.r==3?1.3:1);d.x=220+rad*Math.cos(a);d.y=220+rad*Math.sin(a);});
+var off={},cur=D[0].id;
+var svg=document.getElementById("svg"),panel=document.getElementById("panel"),list=document.getElementById("list"),chips=document.getElementById("chips");
+var h='<defs></defs>';
+for(var i=3;i>=0;i--)h+='<circle class="rg g'+i+'" cx="220" cy="220" r="'+R[i]+'"/>';
+h+='<line class="ax" x1="4" y1="220" x2="436" y2="220"/><line class="ax" x1="220" y1="4" x2="220" y2="436"/>';
+h+='<g class="sweep"><path d="M220 220 L432 220 A212 212 0 0 0 356.3 57.6 Z" fill="var(--accent)" fill-opacity=".14"/><line x1="220" y1="220" x2="432" y2="220" stroke="var(--accent)" stroke-width="2" stroke-opacity=".7"/></g>';
+for(var j=0;j<4;j++)h+='<text class="rl" x="220" y="'+(220-MID[j]+3)+'" style="fill:'+CV[j]+'">'+RN[j]+'</text>';
+h+='<text class="ql" x="10" y="20">'+Q[0]+'</text><text class="ql" x="430" y="20" text-anchor="end">'+Q[1]+'</text><text class="ql" x="430" y="430" text-anchor="end">'+Q[2]+'</text><text class="ql" x="10" y="430">'+Q[3]+'</text>';
+h+='<circle id="pul" r="11" cx="0" cy="0"/>';
+D.forEach(function(d){h+='<g class="pt'+(d.s=="Hypothèse"?" hyp":"")+'" tabindex="0" role="button" aria-label="'+esc(d.id+' '+d.n)+'" data-id="'+esc(d.id)+'" style="--k:'+CV[d.r]+'"><circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="12" style="fill:'+CV[d.r]+'"/><text x="'+d.x.toFixed(1)+'" y="'+(d.y+3).toFixed(1)+'">'+d.id+'</text></g>';});
+h+='<g id="flab"><rect rx="6" height="22"/><text/></g>';
+svg.innerHTML=h;
+RN.forEach(function(n,r){var b=document.createElement("button");b.setAttribute("aria-pressed","true");b.style.setProperty("--c",CV[r]);b.innerHTML='<i class="dot"></i>'+n;chips.appendChild(b);
+b.onclick=function(){off[r]=!off[r];b.setAttribute("aria-pressed",!off[r]);draw()};});
+D.forEach(function(d){var li=document.createElement("li"),b=document.createElement("button");b.dataset.id=d.id;b.setAttribute("aria-pressed","false");b.textContent=d.id+" "+d.l;li.appendChild(b);list.appendChild(li);b.onclick=function(){cur=d.id;draw()};});
+function draw(){var d=D.filter(function(x){return x.id==cur})[0];
+document.querySelectorAll(".pt").forEach(function(p){var e=D.filter(function(x){return x.id==p.dataset.id})[0];p.classList.toggle("off",!!off[e.r])});
+var st="";for(var k=0;k<4;k++)st+='<i'+(k<4-d.r?' class="f"':'')+'></i>';
+panel.style.setProperty("--k",CV[d.r]);
+panel.innerHTML='<div class="idbig">'+d.id+'</div><span class="chip">'+RN[d.r]+'</span><h2>'+esc(d.n)+'</h2><div class="steps" title="Niveau de maturité">'+st+'</div><p class="meta">'+Q[d.q]+'</p><span class="badge'+(d.s=="Hypothèse"?" h":"")+'">Source : '+esc(d.s)+'</span><p>'+esc(d.t)+'</p>'+(d.u&&/^https:\/\//.test(d.u)?'<p><a href="'+esc(d.u)+'" target="_blank" rel="noopener">Ouvrir la source</a></p>':'');
+var pu=document.getElementById("pul");pu.setAttribute("cx",d.x);pu.setAttribute("cy",d.y);pu.style.setProperty("--k",CV[d.r]);
+var fl=document.getElementById("flab"),w=d.l.length*6.4+16,x=Math.max(6,Math.min(434-w,d.x-w/2)),y=d.y-38;
+fl.querySelector("rect").setAttribute("width",w);fl.querySelector("rect").setAttribute("x",x);fl.querySelector("rect").setAttribute("y",y);
+var t=fl.querySelector("text");t.setAttribute("x",x+8);t.setAttribute("y",y+15);t.textContent=d.l;
+list.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id==cur)});}
+svg.addEventListener("click",function(e){var g=e.target.closest(".pt");if(g){cur=g.dataset.id;draw()}});
+svg.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){var g=e.target.closest(".pt");if(g){e.preventDefault();cur=g.dataset.id;draw()}}});
+draw();}
+fetch("data/technologies.json",{cache:"no-store"}).then(function(r){return r.json()}).then(start).catch(function(){start(D0)});
+var tr=document.getElementById("t-radar"),tb=document.getElementById("t-bul"),pr=document.getElementById("p-radar"),pb=document.getElementById("p-bul");
+function tab(r){tr.setAttribute("aria-selected",r);tb.setAttribute("aria-selected",!r);pr.classList.toggle("hidden",!r);pb.classList.toggle("hidden",r);}
+tr.onclick=function(){tab(true)};tb.onclick=function(){tab(false)};
+</script>
+</body>
+</html>
