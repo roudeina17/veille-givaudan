@@ -62,6 +62,58 @@ svg{width:100%;height:auto;display:block}
 .list button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
 .legend{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 .hidden{display:none}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 22px}
+.c2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.c2 h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 6px}
+.c2 p{margin:0;font-size:.95rem}
+.sec{margin:34px 0 10px}
+.sec h2{font-size:1.5rem;margin:0 0 4px}
+.sec p.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stepper button{font:600 .92rem Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stp .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stp h4{font:700 .8rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 6px}
+.stp ul{margin:0;padding-left:1.1em}.stp li{margin:5px 0}
+.stp .proof{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.picker button{font:600 .9rem Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left}
+.picker button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.chain{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.chain{grid-template-columns:1fr}}
+.node{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.node .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .85rem Inter,sans-serif;align-items:center;justify-content:center;margin-right:8px}
+.node h4{display:flex;align-items:center;font:700 1rem "Space Grotesk",sans-serif;margin:0 0 8px}
+.node p,.node li{font-size:.92rem;margin:4px 0}
+.node ul{margin:0;padding-left:1.1em}
+.node a{color:var(--accent);font-weight:600;word-break:break-word}
+.drop{display:grid;gap:10px}
+.drop .it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.drop .it{grid-template-columns:1fr}}
+.drop .it b{display:block;font:700 .75rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.flow li::before{content:counter(f);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .85rem Inter,sans-serif;align-items:center;justify-content:center}
+.flow b{display:block}
+.tag{font:700 .72rem Inter,sans-serif;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.tag.auto{color:var(--accent);border-color:var(--accent)}.tag.hum{background:var(--accent);color:var(--bg);border-color:var(--accent)}.tag.todo{border-style:dashed;color:var(--muted)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+details.bul{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+details.bul summary{cursor:pointer;font:700 1.05rem "Space Grotesk",sans-serif}
+details.bul[open] summary{margin-bottom:14px}
+
+#ass-chat{height:560px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);--chat--color-primary:var(--accent);--chat--color-primary-shade-50:var(--accent);--chat--color-primary-shade-100:var(--accent);--chat--color-secondary:var(--accent);--chat--color-white:var(--bg);--chat--color-light:var(--card);--chat--color-dark:var(--ink);--chat--header--background:var(--bg);--chat--header--color:var(--ink);--chat--message--bot--background:var(--card);--chat--message--bot--color:var(--ink);--chat--message--user--background:var(--accent);--chat--message--user--color:var(--bg);--chat--body--background:var(--bg);--chat--footer--background:var(--bg);--chat--footer--color:var(--ink)}
+.ass-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.ass-grid{grid-template-columns:1fr}}
+.ass-msg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:200px}
+.ass-msg h3{margin-bottom:8px}
+.ass-msg button,.ass-side button{font:600 .95rem Inter,sans-serif;color:var(--bg);background:var(--accent);border:0;border-radius:10px;padding:8px 16px;cursor:pointer;margin-top:12px}
+.ass-side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.ass-side ul{margin:8px 0 0;padding-left:1.1em}
+.ass-side li{margin:8px 0}
+
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .kpi b{display:block;font:700 1.5rem "Space Grotesk",sans-serif}
@@ -77,10 +129,11 @@ svg{width:100%;height:auto;display:block}
 <body>
 <main>
 <h1>Givaudan sous veille</h1>
-<p class="sub">Radar technologique et bulletin de veille, décembre 2026. Cas de simulation pour le cours Veille et intelligence économique (MP2/MTIPI).</p>
+<p class="sub">Radar technologique, démarche de veille et assistant, décembre 2026. Cas de simulation pour le cours Veille et intelligence économique (MP2/MTIPI).</p>
 <div class="seg" role="tablist">
 <button role="tab" id="t-radar" aria-selected="true" aria-controls="p-radar">Radar</button>
-<button role="tab" id="t-bul" aria-selected="false" aria-controls="p-bul">Bulletin</button>
+<button role="tab" id="t-bul" aria-selected="false" aria-controls="p-bul">Démarche</button>
+<button role="tab" id="t-ass" aria-selected="false" aria-controls="p-ass">Assistant</button>
 </div>
 
 <section id="p-radar" role="tabpanel" aria-labelledby="t-radar">
@@ -98,6 +151,64 @@ svg{width:100%;height:auto;display:block}
 </section>
 
 <section id="p-bul" role="tabpanel" aria-labelledby="t-bul" class="hidden">
+<div class="sec" style="margin-top:0"><h2>Notre démarche, de l’information à la décision</h2><p class="lead">Cette page montre comment nous avons appliqué le cycle de veille : ce que nous avons fait à chaque étape, avec quels outils, et comment une information devient une recommandation.</p></div>
+
+<div class="sec"><h2>1. Le cycle de veille appliqué</h2><p class="lead">Cinq étapes, du besoin à l’exploitation. Clique sur une étape.</p>
+<div class="stepper" id="steps"></div><div class="stp" data-step="1"><h3 style="margin:0 0 12px">1. Définition du besoin</h3><div class="cols">
+<div><h4>Ce que nous avons fait</h4><ul><li>Choix du thème : innovations en chimie verte et recomposition concurrentielle dans les parfums et arômes</li><li>Objectif global mesurable et 5 questions de veille</li><li>Choix de Givaudan : leader coté, informations publiques abondantes, actualité forte en 2026, trois rivaux identifiés</li></ul></div>
+<div><h4>Outils</h4><ul><li>Classeur Excel (onglet Cadrage)</li></ul></div>
+<div><h4>Résultat</h4><ul><li>Double veille : technologique et concurrentielle</li><li>5 questions de veille qui guident toute la collecte</li></ul></div></div><p class="proof">Preuve : classeur Excel, onglet Cadrage</p></div><div class="stp hidden" data-step="2"><h3 style="margin:0 0 12px">2. Collecte ciblée</h3><div class="cols">
+<div><h4>Ce que nous avons fait</h4><ul><li>Sources officielles d’abord (communiqués, brevets, décisions d’autorités, règlement), presse spécialisée pour recouper</li><li>Collecte active : requêtes brevets, lecture de rapports et de décisions</li><li>Collecte passive : alertes sur les sociétés et les brevets</li></ul></div>
+<div><h4>Outils</h4><ul><li>Office européen des brevets, Google Patents, Lens.org</li><li>Sites officiels, SEC, CMA, ECHA, Google Scholar</li><li>n8n et Ollama pour pré-résumer les articles</li></ul></div>
+<div><h4>Résultat</h4><ul><li>31 sources, dont 19 primaires</li><li>14 fiches retenues sur les informations de pertinence 3 à 5</li></ul></div></div><p class="proof">Preuve : classeur Excel, onglets Sources et Fiches de veille</p></div><div class="stp hidden" data-step="3"><h3 style="margin:0 0 12px">3. Analyse</h3><div class="cols">
+<div><h4>Ce que nous avons fait</h4><ul><li>Tri : type, niveau de la source, pertinence de 1 à 5, vérification des chiffres</li><li>Classement par nature : financière, concurrentielle, technologique, scientifique, brevet, réglementaire</li><li>Analyse : tendances, SWOT, 5 forces de Porter, rôle de chaque fiche dans les questions de veille</li></ul></div>
+<div><h4>Outils</h4><ul><li>Formules de synthèse du classeur</li><li>Contrôle qualité : journal des corrections</li></ul></div>
+<div><h4>Résultat</h4><ul><li>3 tendances, 2 innovations, 2 opportunités, 3 menaces</li><li>11 informations corrigées pendant la vérification</li></ul></div></div><p class="proof">Preuve : classeur Excel, onglets Analyse et Contrôle qualité</p></div><div class="stp hidden" data-step="4"><h3 style="margin:0 0 12px">4. Diffusion</h3><div class="cols">
+<div><h4>Ce que nous avons fait</h4><ul><li>Radar technologique : 8 technologies classées par maturité</li><li>Assistant IA : répond uniquement à partir des fiches, avec la fiche et la source citées</li><li>Bulletin d’une page et présentation orale</li></ul></div>
+<div><h4>Outils</h4><ul><li>Cette page web (GitHub Pages)</li><li>n8n, Ollama, Qdrant</li></ul></div>
+<div><h4>Résultat</h4><ul><li>Un support lisible par quelqu’un qui ne connaît pas le projet</li><li>Des réponses sourcées et vérifiables</li></ul></div></div><p class="proof">Preuve : onglets Radar et Assistant, bulletin ci-dessous</p></div><div class="stp hidden" data-step="5"><h3 style="margin:0 0 12px">5. Exploitation</h3><div class="cols">
+<div><h4>Ce que nous avons fait</h4><ul><li>4 recommandations datées, reliées chacune à des fiches</li><li>Mise à jour continue : les nouveaux articles passent par une file à valider, puis par un jugement humain avant d’entrer dans le radar</li></ul></div>
+<div><h4>Outils</h4><ul><li>Pipeline n8n : fichier à valider, puis radar</li><li>Classeur : onglet Recommandations</li></ul></div>
+<div><h4>Résultat</h4><ul><li>Actions avant octobre 2027 et octobre 2029</li><li>Une veille qui reste vivante après la remise</li></ul></div></div><p class="proof">Preuve : classeur Excel, onglet Recommandations</p></div></div>
+
+<div class="sec"><h2>2. Démonstration : comment nous avons analysé et exploité l’information</h2><p class="lead">Choisis une information collectée. Tu vois le chemin complet : source, tri et vérification, analyse, puis recommandation.</p>
+<div class="picker" id="picker"></div><div class="chain" id="chain" aria-live="polite"></div></div>
+
+<div class="sec"><h2>3. Comment nous avons sélectionné et vérifié les sources</h2><p class="lead">Le tri a écarté ou corrigé 11 informations de départ. Voici cinq exemples.</p>
+<div class="drop">
+<div class="it"><div><b>Information de départ</b>Les capsules de parfum seraient interdites en 2027.</div><div><b>Problème</b>2027 concerne les cosmétiques à rincer.</div><div><b>Correction</b>Pour l’encapsulation de parfums, la période de transition court jusqu’au 17/10/2029.</div></div>
+<div class="it"><div><b>Information de départ</b>Brevet US11504689B2 associé à PlanetCaps™.</div><div><b>Problème</b>Numéro introuvable dans les sources.</div><div><b>Correction</b>Brevet EP 4 557 951 A1 vérifié à l’Office européen des brevets ; son lien avec PlanetCaps™ reste une hypothèse.</div></div>
+<div class="it"><div><b>Information de départ</b>Quatre acteurs détiendraient 63 % du marché.</div><div><b>Problème</b>Chiffre non retrouvé dans une source datée.</div><div><b>Correction</b>Remplacé par « environ la moitié du marché européen » pour les trois sanctionnés, avec sa source.</div></div>
+<div class="it"><div><b>Information de départ</b>IFF vend Food Ingredients pour 3,8 Md$.</div><div><b>Problème</b>Confusion entre prix et produit net.</div><div><b>Correction</b>4,3 Md$ de valorisation ; 3,8 Md$ de produit net attendu.</div></div>
+<div class="it"><div><b>Information de départ</b>375 M CHF provisionnés pour les amendes de l’Union européenne et du Royaume-Uni.</div><div><b>Problème</b>Le chiffre couvre aussi un accord civil américain.</div><div><b>Correction</b>Amendes : 252,36 M€ et 39,96 M£ ; 375 M CHF = paiements et provisions au total.</div></div>
+</div></div>
+
+<div class="sec"><h2>4. Le processus de veille mis en place</h2><p class="lead">Une partie est automatique, mais rien n’entre dans le radar sans validation humaine.</p>
+<ol class="flow">
+<li><div><b>Sources</b>Alertes sur les sociétés et les brevets (passif) ; requêtes brevets, rapports, décisions (actif).</div><span class="tag todo">Alertes à activer</span></li>
+<li><div><b>Collecte automatique</b>n8n récupère l’article brut.</div><span class="tag auto">Automatique</span></li>
+<li><div><b>Pré-résumé par IA</b>Ollama résume en 3 lignes et propose le type et la technologie, au format JSON.</div><span class="tag auto">Automatique</span></li>
+<li><div><b>File d’attente</b>Le résultat est écrit dans data/a-valider.json : le radar n’est jamais modifié directement.</div><span class="tag auto">Automatique</span></li>
+<li><div><b>Validation humaine</b>L’analyste vérifie la source, note la pertinence de 1 à 5 et décide d’intégrer ou non.</div><span class="tag hum">Humain</span></li>
+<li><div><b>Base de fiches validées</b>14 fiches vérifiées, indexées dans Qdrant : seule source de l’assistant.</div><span class="tag auto">Automatique</span></li>
+<li><div><b>Diffusion</b>Radar technologique, bulletin et assistant IA. L’assistant lit uniquement les fiches validées, cite la fiche et la source, et refuse de répondre si l’information n’y figure pas.</div><span class="tag auto">Automatique</span></li>
+<li><div><b>Exploitation</b>L’analyste s’appuie sur ces supports pour décider et formuler les recommandations.</div><span class="tag hum">Humain</span></li>
+</ol></div>
+
+<div class="sec"><h2>5. Résultats de l’analyse</h2><p class="lead">Tendances, innovations, opportunités et menaces, chacune reliée aux fiches.</p>
+<div class="res">
+<div class="c2"><h3>Tendances</h3><ul><li>Les grands acteurs se recentrent par cessions et acquisitions (fiches 2, 8, 9, 10).</li><li>La croissance vient de la parfumerie fine et de l’Asie-Pacifique ; Taste &amp; Wellbeing ralentit (fiche 1).</li><li>L’encapsulation biodégradable devient un terrain de concurrence (fiches 5, 6, 7, 13).</li></ul></div>
+<div class="c2"><h3>Innovations</h3><ul><li>PlanetCaps™ : capsules biodégradables et biosourcées (fiche 5).</li><li>Biotechnologie blanche : biocatalyse, fermentation, centre de Toulouse (fiches 3, 4).</li></ul></div>
+<div class="c2"><h3>Opportunités</h3><ul><li>Échéances d’octobre 2027 et d’octobre 2029 favorables aux solutions biodégradables prêtes (fiches 5, 13).</li><li>Marché d’Asie-Pacifique en forte croissance (fiche 1).</li></ul></div>
+<div class="c2"><h3>Menaces</h3><ul><li>Passif antitrust et demandes de dommages-intérêts (fiches 11, 12).</li><li>Rivaux recentrés (fiches 8, 9).</li><li>Naturels renforcés chez Symrise (fiche 10).</li></ul></div>
+</div>
+<div class="c2" style="margin-top:12px"><h3>Recommandations</h3><ul>
+<li><b>R1.</b> Valoriser PlanetCaps™ auprès des grands comptes avant octobre 2027 et octobre 2029.</li>
+<li><b>R2.</b> Surveiller chaque trimestre les brevets d’encapsulation biodégradable et élargir les classes CPC.</li>
+<li><b>R3.</b> Renforcer la conformité anticartel et préparer les demandes de dommages-intérêts.</li>
+<li><b>R4.</b> Taste &amp; Wellbeing : s’appuyer sur l’Asie-Pacifique et traiter l’Amérique du Nord.</li></ul></div></div>
+
+<details class="bul"><summary>Exemple de diffusion : le bulletin de veille d’une page</summary>
 <div class="kpis">
 <div class="kpi"><b>5 891 M CHF</b><span>ventes à 9 mois, +5,2 % en comparable</span></div>
 <div class="kpi"><b>+15,3 %</b><span>parfumerie fine</span></div>
@@ -115,8 +226,8 @@ svg{width:100%;height:auto;display:block}
 <li><b>IFF, menace modérée.</b> Food Ingredients cédée, environ 4,3 Md$ (produit net environ 3,8 Md$), clôture fin T2 2027. Scent +6 % au T3.</li></ul>
 <p class="meta">Niveau de menace : évaluation de l’équipe.</p></div>
 <div class="card"><h3>Technologie et propriété intellectuelle</h3><ul>
-<li><b>PlanetCaps™.</b> Capsules biodégradables (plus de 60 % en 60 jours) et biosourcées (plus de 50 % de carbone renouvelable). Brevet associé : EP 4 557 951 A1.</li>
-<li><b>Biotechnologie blanche.</b> Site de Pomacle (fermentation) et biocatalyse industrielle.</li>
+<li><b>PlanetCaps™.</b> Capsules biodégradables (plus de 60 % en 60 jours) et biosourcées (plus de 50 % de carbone renouvelable).</li>
+<li><b>Biotechnologie blanche.</b> Sites de Pomacle et de Toulouse (centre inauguré en octobre 2025) et biocatalyse industrielle.</li>
 <li><b>Croissance externe.</b> Accord pour Eurofragance ; clôture soumise aux procédures réglementaires.</li></ul></div>
 <div class="card"><h3>Plan d’action recommandé</h3><ol>
 <li><b>Commercial.</b> Valoriser PlanetCaps™ auprès des grands comptes avant octobre 2027 et octobre 2029.</li>
@@ -125,6 +236,20 @@ svg{width:100%;height:auto;display:block}
 <p class="meta">Propositions de l’équipe.</p></div>
 </div>
 <p class="src">Sources : communiqués Givaudan, dsm-firmenich, IFF et Symrise (2026) ; décisions de la CMA et de la Commission européenne (25/11/2026) ; ECHA, règlement (UE) 2023/2055 ; Office européen des brevets.</p>
+</details>
+</section>
+
+<section id="p-ass" role="tabpanel" aria-labelledby="t-ass" class="hidden">
+<div class="ass-grid">
+<div id="ass-box"><div class="ass-msg"><h3>Assistant de veille</h3><p>Il répond uniquement à partir des 14 fiches de veille, en citant la fiche et la source, et refuse de répondre si l’information n’y figure pas.</p></div></div>
+<div class="ass-side"><h3>Questions pour la démonstration</h3><ul>
+<li>Quand les capsules de parfum biodégradables deviennent-elles obligatoires dans l’Union européenne ?</li>
+<li>Quelle amende Givaudan a-t-elle reçue de la Commission européenne en novembre 2026 ?</li>
+<li>Quels brevets de microcapsules biodégradables Givaudan et IFF ont-ils déposés ?</li>
+<li>Que s’est-il passé avec Floral Concept ?</li>
+<li>Question sans réponse dans les fiches : quel est le cours de l’action Givaudan aujourd’hui ?</li></ul>
+<p class="meta">L’assistant tourne sur l’ordinateur de l’analyste (n8n, Ollama et Qdrant en local) : il répond seulement quand cet ordinateur est allumé.</p></div>
+</div>
 </section>
 </main>
 
@@ -133,9 +258,9 @@ var Q=["Chimie verte et formulation","Biotechnologies","Digital et data","Supply
 var QA=[180,270,0,90],RN=["Adopter","Expérimenter","Évaluer","Surveiller"],R=[70,125,175,212],MID=[48,97.5,150,193.5];
 var CV=["var(--c0)","var(--c1)","var(--c2)","var(--c3)"];
 var D0=[
-{id:"T1",n:"Microcapsules biodégradables (PlanetCaps™)",l:"PlanetCaps™",q:0,r:0,s:"Vérifié",t:"Lancée en 2021, étendue aux soins personnels en 2025. Brevet associé : EP 4 557 951 A1."},
+{id:"T1",n:"Microcapsules biodégradables (PlanetCaps™)",l:"PlanetCaps™",q:0,r:0,s:"Vérifié",t:"Lancée en 2021, étendue aux soins personnels en novembre 2025."},
 {id:"T2",n:"Carbone upcyclé (ex. Ambrofix)",l:"Carbone upcyclé",q:0,r:0,s:"Vérifié",t:"Principe de la FiveCarbon Path™ de Givaudan : réutiliser des flux secondaires."},
-{id:"T3",n:"Fermentation et bioconversion",l:"Fermentation",q:1,r:0,s:"Vérifié",t:"Le site de Pomacle produit déjà des ingrédients cosmétiques par fermentation."},
+{id:"T3",n:"Fermentation et bioconversion",l:"Fermentation",q:1,r:0,s:"Vérifié",t:"Pomacle produit déjà des ingrédients par fermentation ; un centre de biotechnologie blanche a été inauguré à Toulouse en octobre 2025."},
 {id:"T4",n:"Biocatalyse enzymatique",l:"Biocatalyse",q:1,r:0,s:"Vérifié",t:"Appliquée aux échelles du laboratoire et de l’industrie (revue CHIMIA, 2023)."},
 {id:"T5",n:"IA et données pour la création",l:"IA créative",q:2,r:1,s:"Vérifié (partiel)",t:"Givaudan explore l’IA et les données massives ; présentation avec Haut.AI en avril 2026."},
 {id:"T6",n:"Ingénierie de levures (ex-Alderys)",l:"Levures sur mesure",q:1,r:2,s:"À préciser",t:"Capacité acquise en 2020 ; niveau d’industrialisation non documenté."},
@@ -143,7 +268,7 @@ var D0=[
 {id:"T8",n:"Approvisionnement responsable des ingrédients naturels",l:"Sourcing responsable",q:3,r:0,s:"Vérifié",t:"Givaudan indique que 87 % de son portefeuille d’ingrédients naturels était approvisionné de façon responsable en 2025.",u:"https://www.personalcareinsights.com/news/givaudan-2025-financial-results-growth.html"}
 ];
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function start(D){D=D.filter(function(d){return d&&d.id&&d.q>=0&&d.q<4&&d.r>=0&&d.r<4});if(!D.length)D=D0;var cnt={},tot={};D.forEach(function(d){var k=d.q+"-"+d.r;tot[k]=(tot[k]||0)+1;cnt[k]=(cnt[k]||0)+1;d.i=cnt[k];});
+function start(D){D=D.filter(function(d){return d&&d.id&&d.q>=0&&d.q<4&&d.r>=0&&d.r<4});if(!D.length)D=D0;var nt=document.getElementById("nb-tech");if(nt)nt.textContent=D.length;var cnt={},tot={};D.forEach(function(d){var k=d.q+"-"+d.r;tot[k]=(tot[k]||0)+1;cnt[k]=(cnt[k]||0)+1;d.i=cnt[k];});
 D.forEach(function(d){var k=d.q+"-"+d.r,a=(QA[d.q]+d.i/(tot[k]+1)*90)*Math.PI/180,rad=MID[d.r]+(tot[k]==1?0:(d.i%2?-1:1))*(d.r==0?9:12)*(d.r==3?1.3:1);d.x=220+rad*Math.cos(a);d.y=220+rad*Math.sin(a);});
 var off={},cur=D[0].id;
 var svg=document.getElementById("svg"),panel=document.getElementById("panel"),list=document.getElementById("list"),chips=document.getElementById("chips");
@@ -174,9 +299,57 @@ svg.addEventListener("click",function(e){var g=e.target.closest(".pt");if(g){cur
 svg.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){var g=e.target.closest(".pt");if(g){e.preventDefault();cur=g.dataset.id;draw()}}});
 draw();}
 fetch("data/technologies.json",{cache:"no-store"}).then(function(r){return r.json()}).then(start).catch(function(){start(D0)});
-var tr=document.getElementById("t-radar"),tb=document.getElementById("t-bul"),pr=document.getElementById("p-radar"),pb=document.getElementById("p-bul");
-function tab(r){tr.setAttribute("aria-selected",r);tb.setAttribute("aria-selected",!r);pr.classList.toggle("hidden",!r);pb.classList.toggle("hidden",r);}
-tr.onclick=function(){tab(true)};tb.onclick=function(){tab(false)};
+
+var DEMO=[
+{l:"Règlement sur les microplastiques",t:"Restriction européenne des microplastiques (règlement 2023/2055, guide ECHA v2.0)",e:"Commission européenne, ECHA",d:"17/10/2023 ; 02/12/2026",u:"https://single-market-economy.ec.europa.eu/sectors/chemicals/reach/restrictions/commission-regulation-eu-20232055-restriction-microplastics-intentionally-added-products_en",
+ tri:["Type : réglementaire","Source primaire","Pertinence : 5 sur 5","Vérifié : dates recoupées dans 3 sources officielles ; la version de départ disait 2027 pour toutes les capsules"],
+ ana:["Cosmétiques à rincer concernés dès le 17/10/2027 ; capsules de parfum jusqu’au 17/10/2029","Nature : opportunité pour les capsules biodégradables déjà prêtes","Répond aux questions de veille Q1 et Q4"],
+ ex:"R1. Valoriser PlanetCaps™ auprès des grands comptes avant octobre 2027 et octobre 2029."},
+{l:"Brevet d’un concurrent",t:"Brevet EP 4 376 997 A1 : microcapsules biodégradables (IFF)",e:"Office européen des brevets",d:"05/06/2024",u:"https://data.epo.org/publication-server/rest/v1.2/patents/EP4376997NWA1/document.html",
+ tri:["Type : brevet","Source primaire","Pertinence : 4 sur 5","Vérifié : ouvert sur le registre de l’Office européen des brevets"],
+ ana:["IFF dépose aussi sur les microcapsules biodégradables : la concurrence passe par les brevets","Le brevet de Givaudan (EP 4 557 951 A1) est classé A01N 25/28, hors de nos classes de départ","Répond à la question de veille Q2"],
+ ex:"R2. Surveiller chaque trimestre les brevets d’encapsulation biodégradable et élargir les classes CPC."},
+{l:"Décisions antitrust",t:"Décisions de la CMA et de la Commission européenne sur l’entente des parfums",e:"CMA ; Commission européenne",d:"25/11/2026",u:"https://www.gov.uk/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257",
+ tri:["Type : réglementaire","Source primaire (autorité)","Pertinence : 5 sur 5","Vérifié : montants recoupés avec l’agence Reuters et un cabinet d’avocats ; Symrise non tenue responsable"],
+ ana:["Givaudan reçoit la plus forte amende de la Commission (252,4 M€) et 39,96 M£ de la CMA","Nature : menace, un passif antitrust avec des demandes de dommages-intérêts","Répond à la question de veille Q3"],
+ ex:"R3. Renforcer la conformité anticartel et préparer les demandes de dommages-intérêts."},
+{l:"Ventes à 9 mois",t:"Givaudan, 2026 Nine month sales",e:"Givaudan",d:"13/10/2026",u:"https://www.givaudan.com/file/1374006/download",
+ tri:["Type : financière","Source primaire","Pertinence : 5 sur 5","Vérifié : chiffres recoupés avec deux articles de presse spécialisée"],
+ ana:["5 891 M CHF, +5,2 % en comparable ; parfumerie fine +15,3 %","Taste & Wellbeing +1,5 %, Amérique du Nord -3,3 % ; Asie-Pacifique +10,6 % pour le groupe","Nature : faiblesse et opportunité ; répond à la question de veille Q5"],
+ ex:"R4. Taste & Wellbeing : s’appuyer sur l’Asie-Pacifique et traiter l’Amérique du Nord."}
+];
+function lis(a){return "<ul>"+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+function showDemo(i){var d=DEMO[i];
+document.querySelectorAll("#picker button").forEach(function(b,k){b.setAttribute("aria-pressed",k==i)});
+document.getElementById("chain").innerHTML=
+'<div class="node"><h4><span class="n">1</span>Information collectée</h4><p><b>'+esc(d.t)+'</b></p><p>'+esc(d.e)+', '+esc(d.d)+'</p><p><a href="'+esc(d.u)+'" target="_blank" rel="noopener">Ouvrir la source</a></p></div>'+
+'<div class="node"><h4><span class="n">2</span>Tri et vérification</h4>'+lis(d.tri)+'</div>'+
+'<div class="node"><h4><span class="n">3</span>Analyse</h4>'+lis(d.ana)+'</div>'+
+'<div class="node"><h4><span class="n">4</span>Exploitation</h4><p><b>'+esc(d.ex)+'</b></p></div>';}
+DEMO.forEach(function(d,i){var b=document.createElement("button");b.textContent=d.l;b.setAttribute("aria-pressed","false");b.onclick=function(){showDemo(i)};document.getElementById("picker").appendChild(b)});
+showDemo(0);
+var STN=["1. Besoin","2. Collecte","3. Analyse","4. Diffusion","5. Exploitation"];
+STN.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",i==0);b.onclick=function(){document.querySelectorAll("#steps button").forEach(function(x,k){x.setAttribute("aria-pressed",k==i)});document.querySelectorAll(".stp").forEach(function(p,k){p.classList.toggle("hidden",k!=i)})};document.getElementById("steps").appendChild(b)});
+var CHAT_VERSION="2.5.1";
+var TABS=["radar","bul","ass"];
+function tab(n){TABS.forEach(function(k){document.getElementById("t-"+k).setAttribute("aria-selected",k==n);document.getElementById("p-"+k).classList.toggle("hidden",k!=n)});if(n=="ass")initChat();}
+TABS.forEach(function(k){document.getElementById("t-"+k).onclick=function(){tab(k)}});
+var chatReady=false;
+function boxMsg(t,m,retry){var b=document.getElementById("ass-box");b.innerHTML="";var d=document.createElement("div");d.className="ass-msg";var h=document.createElement("h3");h.textContent=t;var p=document.createElement("p");p.textContent=m;d.appendChild(h);d.appendChild(p);if(retry){var bt=document.createElement("button");bt.textContent="Réessayer";bt.onclick=initChat;d.appendChild(bt)}b.appendChild(d)}
+function initChat(){if(chatReady)return;
+fetch("data/config.json",{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(c){
+var url=c&&c.chatWebhook;
+if(!url||!/^https?:\/\//.test(url)){boxMsg("Assistant non configuré","Renseigne l’adresse du webhook du Chat Trigger n8n dans data/config.json (champ chatWebhook).",false);return}
+boxMsg("Connexion à l’assistant…","Vérification de l’ordinateur de l’analyste.",false);
+var ac=new AbortController(),to=setTimeout(function(){ac.abort()},4000);
+fetch(url,{method:"GET",mode:"no-cors",signal:ac.signal}).then(function(){clearTimeout(to);loadChat(url)}).catch(function(){clearTimeout(to);boxMsg("Assistant disponible en démonstration locale","Il répond uniquement quand l’ordinateur de l’analyste est allumé avec n8n lancé.",true)})})}
+function loadChat(url){
+var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/@n8n/chat@"+CHAT_VERSION+"/dist/style.css";document.head.appendChild(l);
+var b=document.getElementById("ass-box");b.innerHTML='<div id="ass-chat"></div>';
+import("https://cdn.jsdelivr.net/npm/@n8n/chat@"+CHAT_VERSION+"/dist/chat.bundle.es.js").then(function(m){
+m.createChat({webhookUrl:url,target:"#ass-chat",mode:"fullscreen",showWelcomeScreen:false,loadPreviousSession:false,defaultLanguage:"en",
+initialMessages:["Bonjour ! Pose-moi une question sur Givaudan : je réponds uniquement à partir des 14 fiches de veille, en citant la fiche et la source."],
+i18n:{en:{title:"Assistant de veille",subtitle:"Réponses sourcées à partir des fiches",footer:"",getStarted:"Nouvelle conversation",inputPlaceholder:"Pose ta question…",closeButtonTooltip:"Fermer"}}});chatReady=true}).catch(function(){boxMsg("Assistant indisponible","Le composant de chat n’a pas pu être chargé (connexion Internet ?).",true)})}
 </script>
 </body>
 </html>
