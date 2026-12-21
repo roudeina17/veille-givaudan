@@ -1,1 +1,3 @@
-{ "chatWebhook": "http://localhost:5678/webhook/7a032e8a-4799-4950-bab5-ba7b368ab4f1/chat" },
+{
+  "chatWebhook": "http://localhost:5678/webhook/7a032e8a-4799-4950-bab5-ba7b368ab4f1/chat"
+}
